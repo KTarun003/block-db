@@ -1,9 +1,15 @@
 package com.esssolutions.blockdb;
 
+import com.esssolutions.blockdb.core.auth.User;
+
+import java.io.Console;
+import java.util.Scanner;
+
 public class Main implements Runnable {
 
 	private Thread thread;
 	private boolean running;
+	private Scanner scanner;
 
 	public static void main(String[] args) {
 		new Main().start();
@@ -16,30 +22,26 @@ public class Main implements Runnable {
 	}
 
 	public void init(){
-		System.out.print(" Database Initialising ... ");
-		try{
-			Thread.sleep(5000);
-		}catch (InterruptedException e){
-			System.out.println(e.getMessage());
+		scanner = new Scanner(System.in);
+		boolean isAuth = false;
+		while (!isAuth){
+			System.out.print(" Username : ");
+			String user = scanner.next();
+			System.out.print(" Password : ");
+			String pass = scanner.next();
+			isAuth = User.login(user,pass);
+			Helpers.clearScreen();
 		}
-		System.out.print("\r Database Initialised \n");
+
 	}
 
 	@Override
 	public void run() {
 		init();
 		while (running){
-			String anim= "|/-\\";
-			for (int x =0 ; x < 100 ; x++) {
-				try{
-					String data = "\r" + " Database is running " + anim.charAt(x % anim.length());
-					System.out.write(data.getBytes());
-					Thread.sleep(100);
-				}catch (Exception e){
-					System.out.println(e.getMessage());
-				}
+			System.out.print("\ncmd > ");
+			String cmd = scanner.next();
 
-			}
 		}
 	}
 }
